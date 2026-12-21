@@ -1,13 +1,16 @@
 # recalc
 
-An agent-native application substrate for spreadsheet work: a selective
-execution and observation layer for ordinary Python/openpyxl spreadsheet agents.
+Recalc speeds up AI agents that work on Excel spreadsheets by skipping
+repeated work. An agent typically runs many short Python scripts against the
+same workbook, and each one re-reads the whole file with openpyxl. Recalc keeps
+a validated copy of what was read, answers supported reads from it, and hands
+everything else to plain openpyxl.
 
-Recalc runs your agent's Python scripts unchanged — no rewrites, no new
-workbook API. Supported warm reads can reuse validated workbook read state
-instead of re-parsing the file; anything unsupported or uncertain stays on
-genuine openpyxl. An external observer records how each run executed and what
-workbook effects it produced.
+Technically, it is a selective execution and observation layer for ordinary
+Python/openpyxl spreadsheet agents. It runs your agent's scripts unchanged — no
+rewrites, no new workbook API. Anything unsupported or uncertain stays on
+genuine openpyxl, and an external observer records how each run executed and
+what workbook effects it produced.
 
 `recalc-agent 0.2.0`, Linux-first, not published to an index.
 Quantitative evidence: [PERFORMANCE.md](PERFORMANCE.md) ·
